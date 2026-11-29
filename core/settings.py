@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "cloudinary_storage",
     "django.contrib.staticfiles",
     "cloudinary",
+    "cloudinary_storage",
     "rest_framework",
     "accounts",
     "pets",
