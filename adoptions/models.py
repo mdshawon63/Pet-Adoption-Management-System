@@ -59,7 +59,7 @@ class AdoptionRequest(models.Model):
     def clean(self):
 
         # Pet already adopted
-        if self.pet.status == "Adopted":
+        if self.pet_id and self.pet.status == "Adopted":
             raise ValidationError(
                 "This pet has already been adopted."
             )
