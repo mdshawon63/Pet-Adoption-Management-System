@@ -58,13 +58,15 @@ class AdoptionRequest(models.Model):
 
     def clean(self):
 
-        # Pet already adopted
-        if self.pet_id and self.pet.status == "Adopted":
+        # pet/user are set by the view after form validation
+        if not self.pet_id or not self.user_id:
+            return
+
+        if self.pet.status == "Adopted":
             raise ValidationError(
                 "This pet has already been adopted."
             )
 
-        # Same user + same pet active request check
         existing_request = AdoptionRequest.objects.filter(
             user=self.user,
             pet=self.pet,
@@ -87,7 +89,6 @@ class AdoptionRequest(models.Model):
 
         super().save(*args, **kwargs)
 
-        # If approved, pet becomes adopted
         if self.status == "Approved":
             Pet.objects.filter(
                 id=self.pet_id
